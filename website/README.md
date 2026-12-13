@@ -18,6 +18,10 @@ uvx zensical build
 ```
 Static production output will be generated in `site/`.
 
+## 🚢 Deployment
+
+Pushes to `main` touching `website/**` or `.github/workflows/deploy.yml` automatically build and deploy the static site to GitHub Pages via `.github/workflows/deploy.yml`.
+
 ## 📁 Directory Structure
 
 ```text
@@ -32,8 +36,10 @@ website/
 │   ├── networking.md      # Multi-platform networking tools
 │   ├── apps.md            # Productivity utilities & desktop apps
 │   ├── images/            # Brand logos & icons
-│   ├── javascripts/       # Client-side card search navigation scripts
+│   ├── javascripts/       # Client-side card search & keyboard navigation scripts
 │   └── stylesheets/       # Custom theme CSS styling
+├── overrides/             # Zensical Jinja2 theme overrides
+│   └── main.html          # Homepage title de-duplication & Open Graph metadata
 ├── zensical.toml          # Zensical platform configuration
 └── README.md
 ```
