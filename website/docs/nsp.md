@@ -10,7 +10,7 @@ hide:
 <div class="subpage-header">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>5 Curated Tools</span>
+    <span>6 Curated Tools</span>
   </div>
 </div>
 
@@ -21,6 +21,12 @@ hide:
 ---
 
 <div class="grid cards compact-cards" markdown>
+
+-   ### [Nokia Network Developer Portal](https://network.developer.nokia.com/){: target="_blank" rel="noopener noreferrer" } {: #nsp-developer-portal }
+
+    Official Nokia developer portal for NSP APIs, YANG models, SDKs, tutorials, automation guides, and programmable network documentation.
+
+    <span class="card-tag-group">`#nsp` `#portal` `#api`</span> <span class="card-btn-group">[Visit ↗](https://network.developer.nokia.com/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
 
 -   ### [NSP Telemetry Pipelines](https://github.com/asadarafat/nokia-nsp-telemetry){: target="_blank" rel="noopener noreferrer" } {: #nsp-telemetry-pipelines }
 

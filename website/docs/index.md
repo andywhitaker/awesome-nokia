@@ -10,7 +10,7 @@ hide:
 <div class="hero-container">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>66 Curated Resources</span>
+    <span>75 Curated Resources</span>
   </div>
   <h1 class="hero-title hero-title--full-gradient"><span class="hero-title-awesome">Awesome</span> <span class="hero-title-nokia">Nokia</span></h1>
   <p class="hero-subtitle">
@@ -36,31 +36,31 @@ Select a platform below or use the top navigation tabs to browse curated project
 
     Modern, open, and extensible network operating system
 
-    <span class="ecosystem-counter">16 Curated Tools</span> [Browse Tools →](srlinux.md){: .ecosystem-btn }
+    <span class="ecosystem-counter">17 Curated Tools</span> [Browse Tools →](srlinux.md){: .ecosystem-btn }
 
 -   ### [EDA (Event-Driven Automation)](eda.md)
 
     Event-Driven Automation for data center fabric operations
 
-    <span class="ecosystem-counter">12 Curated Tools</span> [Browse Tools →](eda.md){: .ecosystem-btn }
+    <span class="ecosystem-counter">15 Curated Tools</span> [Browse Tools →](eda.md){: .ecosystem-btn }
 
 -   ### [NSP (Network Services Platform)](nsp.md)
 
     Network Services Platform for cross-domain network management
 
-    <span class="ecosystem-counter">5 Curated Tools</span> [Browse Tools →](nsp.md){: .ecosystem-btn }
+    <span class="ecosystem-counter">6 Curated Tools</span> [Browse Tools →](nsp.md){: .ecosystem-btn }
 
 -   ### [SROS](sros.md)
 
     Carrier-grade routing operating system powering critical infrastructure
 
-    <span class="ecosystem-counter">11 Curated Tools</span> [Browse Tools →](sros.md){: .ecosystem-btn }
+    <span class="ecosystem-counter">12 Curated Tools</span> [Browse Tools →](sros.md){: .ecosystem-btn }
 
 -   ### [General Networking & Automation](networking.md)
 
     Multi-vendor tools, telemetry collectors, and automation frameworks
 
-    <span class="ecosystem-counter">12 Curated Tools</span> [Browse Tools →](networking.md){: .ecosystem-btn }
+    <span class="ecosystem-counter">15 Curated Tools</span> [Browse Tools →](networking.md){: .ecosystem-btn }
 
 -   ### [General Apps & Infrastructure](apps.md)
 

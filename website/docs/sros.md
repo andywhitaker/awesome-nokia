@@ -10,7 +10,7 @@ hide:
 <div class="subpage-header">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>11 Curated Tools</span>
+    <span>12 Curated Tools</span>
   </div>
 </div>
 
@@ -81,6 +81,12 @@ hide:
     Community NAPALM driver allowing multi-vendor automation scripts to control Nokia SROS nodes.
 
     <span class="card-tag-group">`#napalm` `#python` `#sros`</span> <span class="card-btn-group">[Repo ↗](https://github.com/napalm-automation-community/napalm-sros){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [SR Linux & SROS Telemetry Lab](https://github.com/srl-labs/srl-sros-telemetry-lab){: target="_blank" rel="noopener noreferrer" } {: #sros-telemetry-lab }
+
+    Multi-NOS streaming telemetry lab pairing a Nokia SR Linux Clos fabric with containerized SR OS (SR-SIM) DC gateways, gNMIc, Prometheus, and Grafana.
+
+    <span class="card-tag-group">`#telemetry` `#sros` `#srlinux`</span> <span class="card-btn-group">[Repo ↗](https://github.com/srl-labs/srl-sros-telemetry-lab){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
 
 -   ### [SROS Community Discord](https://discord.gg/tZvgjQ6PZf){: target="_blank" rel="noopener noreferrer" } {: #sros-discord }
 

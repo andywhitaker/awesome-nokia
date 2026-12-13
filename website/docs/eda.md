@@ -10,7 +10,7 @@ hide:
 <div class="subpage-header">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>12 Curated Tools</span>
+    <span>15 Curated Tools</span>
   </div>
 </div>
 
@@ -87,6 +87,24 @@ hide:
     Official Terraform and OpenTofu provider for Nokia EDA infrastructure as code (IaC) workflows.
 
     <span class="card-tag-group">`#terraform` `#iac` `#eda`</span> <span class="card-btn-group">[Visit ↗](https://registry.terraform.io/namespaces/nokia-eda){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/nokia-eda?q=terraform&type=all&language=&sort=){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [clab-connector](https://docs.eda.dev/latest/user-guide/containerlab-integration/){: target="_blank" rel="noopener noreferrer" } {: #eda-clab-connector }
+
+    CLI tool that automates onboarding and integrating Containerlab network topologies directly with Nokia EDA.
+
+    <span class="card-tag-group">`#eda` `#containerlab` `#cli`</span> <span class="card-btn-group">[Visit ↗](https://docs.eda.dev/latest/user-guide/containerlab-integration/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/eda-labs/clab-connector){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [EDA TUI](https://github.com/eda-labs/eda-tui){: target="_blank" rel="noopener noreferrer" } {: #eda-tui }
+
+    Keyboard-first Python Textual terminal UI for Nokia EDA with live resource streaming, YAML editing, transaction baskets, and deviation management.
+
+    <span class="card-tag-group">`#eda` `#tui` `#cli`</span> <span class="card-btn-group">[Repo ↗](https://github.com/eda-labs/eda-tui){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [EDA Telemetry Lab](https://github.com/eda-labs/eda-telemetry-lab){: target="_blank" rel="noopener noreferrer" } {: #eda-telemetry-lab }
+
+    Interactive Containerlab and Nokia EDA streaming telemetry lab showcasing intent-aware fabric observability with Prometheus and Grafana.
+
+    <span class="card-tag-group">`#eda` `#telemetry` `#lab`</span> <span class="card-btn-group">[Repo ↗](https://github.com/eda-labs/eda-telemetry-lab){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
 
 -   ### [EDA Discord Community](https://eda.dev/discord){: target="_blank" rel="noopener noreferrer" } {: #eda-discord }
 

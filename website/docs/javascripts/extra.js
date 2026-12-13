@@ -93,14 +93,48 @@
     return Math.max(1, cols);
   }
 
+  function findSearchModal(shadow) {
+    if (!shadow) return null;
+    return shadow.querySelector('dialog[aria-label="Search"], dialog') || shadow.querySelector('.l');
+  }
+
   function isSearchModalOpen() {
     var shadow = findSearchShadow();
     if (!shadow) return false;
+    var dialog = shadow.querySelector('dialog[aria-label="Search"], dialog');
+    if (dialog) {
+      return dialog.hasAttribute('open') && !dialog.hasAttribute('inert') && dialog.getAttribute('aria-hidden') !== 'true';
+    }
     var modalEl = shadow.querySelector('.l');
     if (modalEl && !modalEl.classList.contains('d')) {
       return true;
     }
     return false;
+  }
+
+  function closeSearchModal(shadow) {
+    if (!shadow) return;
+    var closeBtn = shadow.querySelector('button[aria-label="Close search"]');
+    if (closeBtn) {
+      closeBtn.click();
+      return;
+    }
+    var dialog = shadow.querySelector('dialog[open]');
+    if (dialog && typeof dialog.close === 'function') {
+      dialog.close();
+      return;
+    }
+    var backdrop = shadow.querySelector('.p');
+    if (backdrop) backdrop.click();
+  }
+
+  function findResultsContainer(shadow) {
+    if (!shadow) return null;
+    var nativeList = shadow.querySelector('ol[role="listbox"]:not(.card-search-list)');
+    if (nativeList && nativeList.parentElement) return nativeList.parentElement;
+    var statusEl = shadow.querySelector('[role="status"]:not(.card-search-header)');
+    if (statusEl && statusEl.parentElement) return statusEl.parentElement;
+    return shadow.querySelector('.z');
   }
 
   function isInputFocused() {
@@ -300,7 +334,7 @@
   }
 
   // ========================================================
-  // STRICT CURATED CARDS SEARCH DATASET (66 Resources)
+  // STRICT CURATED CARDS SEARCH DATASET (75 Resources)
   // ========================================================
   var CURATED_CARDS = [
   {
@@ -612,6 +646,20 @@
     ]
   },
   {
+    "id": "srl-telemetry-lab",
+    "title": "SR Linux Telemetry Lab",
+    "cat": "SR Linux",
+    "href": "srlinux/#srl-telemetry-lab",
+    "desc": "Interactive streaming telemetry lab with a Nokia SR Linux Clos fabric, gNMIc, Prometheus, Grafana, Alloy, and Loki running in Containerlab.",
+    "tags": [
+      "#telemetry",
+      "#gnmi",
+      "#lab",
+      "#srlinux",
+      "#official"
+    ]
+  },
+  {
     "id": "srl-discord",
     "title": "SR Linux Discord Community",
     "cat": "SR Linux",
@@ -772,6 +820,48 @@
     ]
   },
   {
+    "id": "eda-clab-connector",
+    "title": "clab-connector",
+    "cat": "EDA",
+    "href": "eda/#eda-clab-connector",
+    "desc": "CLI tool that automates onboarding and integrating Containerlab network topologies directly with Nokia EDA.",
+    "tags": [
+      "#eda",
+      "#containerlab",
+      "#cli",
+      "#integration",
+      "#official"
+    ]
+  },
+  {
+    "id": "eda-tui",
+    "title": "EDA TUI",
+    "cat": "EDA",
+    "href": "eda/#eda-tui",
+    "desc": "Keyboard-first Python Textual terminal UI for Nokia EDA with live resource streaming, YAML editing, transaction baskets, and deviation management.",
+    "tags": [
+      "#eda",
+      "#tui",
+      "#cli",
+      "#python",
+      "#official"
+    ]
+  },
+  {
+    "id": "eda-telemetry-lab",
+    "title": "EDA Telemetry Lab",
+    "cat": "EDA",
+    "href": "eda/#eda-telemetry-lab",
+    "desc": "Interactive Containerlab and Nokia EDA streaming telemetry lab showcasing intent-aware fabric observability with Prometheus and Grafana.",
+    "tags": [
+      "#eda",
+      "#telemetry",
+      "#lab",
+      "#observability",
+      "#official"
+    ]
+  },
+  {
     "id": "eda-discord",
     "title": "EDA Discord Community",
     "cat": "EDA",
@@ -781,6 +871,20 @@
       "#community",
       "#chat",
       "#support"
+    ]
+  },
+  {
+    "id": "nsp-developer-portal",
+    "title": "Nokia Network Developer Portal",
+    "cat": "NSP",
+    "href": "nsp/#nsp-developer-portal",
+    "desc": "Official Nokia developer portal for NSP APIs, YANG models, SDKs, tutorials, automation guides, and programmable network documentation.",
+    "tags": [
+      "#nsp",
+      "#portal",
+      "#api",
+      "#documentation",
+      "#official"
     ]
   },
   {
@@ -987,6 +1091,21 @@
     ]
   },
   {
+    "id": "sros-telemetry-lab",
+    "title": "SR Linux & SROS Telemetry Lab",
+    "cat": "SROS",
+    "href": "sros/#sros-telemetry-lab",
+    "desc": "Multi-NOS streaming telemetry lab pairing a Nokia SR Linux Clos fabric with containerized SR OS (SR-SIM) DC gateways, gNMIc, Prometheus, and Grafana.",
+    "tags": [
+      "#telemetry",
+      "#sros",
+      "#srlinux",
+      "#gnmi",
+      "#lab",
+      "#official"
+    ]
+  },
+  {
     "id": "sros-discord",
     "title": "SROS Community Discord",
     "cat": "SROS",
@@ -1068,6 +1187,20 @@
     ]
   },
   {
+    "id": "gen-gnoic",
+    "title": "gNOIc",
+    "cat": "Networking",
+    "href": "networking/#gen-gnoic",
+    "desc": "Open-source gNOI CLI client for executing operational RPCs (system, certificates, file, OS, diagnostics) across Nokia and multi-vendor network devices.",
+    "tags": [
+      "#gnoi",
+      "#cli",
+      "#grpc",
+      "#operations",
+      "#multivendor"
+    ]
+  },
+  {
     "id": "gen-raven",
     "title": "RAVEN",
     "cat": "Networking",
@@ -1137,6 +1270,20 @@
     ]
   },
   {
+    "id": "gen-sdcio",
+    "title": "SDC (Schema Driven Configuration)",
+    "cat": "Networking",
+    "href": "networking/#gen-sdcio",
+    "desc": "Open-source, YANG schema-driven network configuration management platform (sdcio) with transactional intent validation, conflict resolution, and deviation detection.",
+    "tags": [
+      "#yang",
+      "#config",
+      "#automation",
+      "#sdcio",
+      "#kubernetes"
+    ]
+  },
+  {
     "id": "gen-scrapli",
     "title": "Scrapli",
     "cat": "Networking",
@@ -1160,6 +1307,20 @@
       "#python",
       "#automation",
       "#ssh",
+      "#multivendor",
+      "#community"
+    ]
+  },
+  {
+    "id": "gen-nornir",
+    "title": "Nornir",
+    "cat": "Networking",
+    "href": "networking/#gen-nornir",
+    "desc": "Pluggable multi-threaded Python network automation framework with inventory management and Scrapli, Netmiko, and NAPALM integrations for Nokia SR Linux and SROS.",
+    "tags": [
+      "#python",
+      "#automation",
+      "#inventory",
       "#multivendor",
       "#community"
     ]
@@ -1460,32 +1621,20 @@
   }
 
   function getOrInjectSearchElements(shadow) {
-    var z = shadow.querySelector('.z');
-    if (!z) return null;
+    var container = findResultsContainer(shadow);
+    if (!container) return null;
 
     // Inject custom scoped CSS into shadow root to suppress native results and style card search
     if (!shadow.getElementById('card-search-custom-css')) {
       var style = document.createElement('style');
       style.id = 'card-search-custom-css';
       style.textContent = [
-        '/* Hide native Preact results container and native header */',
+        '/* Hide native Zensical/Preact status and results containers (0.1.6+ and legacy) */',
+        '[role="status"]:not(.card-search-header),',
+        'ol[role="listbox"]:not(.card-search-list),',
         '.z > h3.B:not(.card-search-header),',
         '.z > ol.b:not(.card-search-list) {',
         '  display: none !important;',
-        '}',
-        '.card-search-list {',
-        '  display: flex !important;',
-        '  flex-direction: column !important;',
-        '  gap: 2px !important;',
-        '  line-height: 1.3 !important;',
-        '  padding: 0 !important;',
-        '  margin: var(--space-2) !important;',
-        '  margin-top: 0 !important;',
-        '  list-style: none !important;',
-        '}',
-        '.card-search-item {',
-        '  margin: 0 !important;',
-        '  list-style: none !important;',
         '}',
         '.card-search-header {',
         '  display: flex !important;',
@@ -1493,8 +1642,75 @@
         '  align-items: center !important;',
         '  font-weight: 600 !important;',
         '  letter-spacing: 0.05em !important;',
-        '  padding: 6px 14px 4px 14px !important;',
+        '  padding: 10px 18px 6px 18px !important;',
         '  font-size: 11px !important;',
+        '  text-transform: uppercase !important;',
+        '}',
+        '.card-search-list {',
+        '  display: flex !important;',
+        '  flex-direction: column !important;',
+        '  gap: 4px !important;',
+        '  line-height: 1.35 !important;',
+        '  padding: 0 !important;',
+        '  margin: 0 8px 8px 8px !important;',
+        '  list-style: none !important;',
+        '}',
+        '.card-search-item {',
+        '  margin: 0 !important;',
+        '  padding: 0 !important;',
+        '  list-style: none !important;',
+        '}',
+        '.card-search-link {',
+        '  display: flex !important;',
+        '  flex-direction: column !important;',
+        '  padding: 10px 12px !important;',
+        '  border-left: 3px solid transparent !important;',
+        '  border-radius: 6px !important;',
+        '  text-decoration: none !important;',
+        '  color: inherit !important;',
+        '  cursor: pointer !important;',
+        '  transition: background-color 125ms ease, border-color 125ms ease !important;',
+        '}',
+        '.card-search-link.card-search-active,',
+        '.card-search-link:hover {',
+        '  background-color: var(--card-selected-bg, rgba(2, 132, 199, 0.08)) !important;',
+        '  border-left: 3px solid var(--card-selected-border, #0284c7) !important;',
+        '}',
+        '.card-search-body {',
+        '  display: flex !important;',
+        '  flex-direction: column !important;',
+        '  gap: 3px !important;',
+        '  min-width: 0 !important;',
+        '}',
+        '.card-search-cat {',
+        '  font-size: 11.5px !important;',
+        '  font-weight: 500 !important;',
+        '  line-height: 1.3 !important;',
+        '  margin: 0 !important;',
+        '}',
+        '.card-search-title {',
+        '  font-size: 14px !important;',
+        '  font-weight: 600 !important;',
+        '  line-height: 1.35 !important;',
+        '  margin: 0 !important;',
+        '}',
+        '.card-search-desc {',
+        '  font-size: 13px !important;',
+        '  line-height: 1.45 !important;',
+        '  margin: 0 !important;',
+        '}',
+        '.card-search-tags {',
+        '  display: flex !important;',
+        '  flex-wrap: wrap !important;',
+        '  gap: 4px !important;',
+        '  margin-top: 6px !important;',
+        '}',
+        '.card-tag-pill {',
+        '  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;',
+        '  padding: 2px 6px !important;',
+        '  border-radius: 4px !important;',
+        '  font-size: 11px !important;',
+        '  line-height: 1.4 !important;',
         '}',
         '.card-search-empty {',
         '  padding: 28px 16px !important;',
@@ -1506,45 +1722,30 @@
         '  font-size: 12px !important;',
         '  margin-top: 8px !important;',
         '  opacity: 0.75 !important;',
-        '}',
-        '.card-search-tags {',
-        '  display: flex !important;',
-        '  flex-wrap: wrap !important;',
-        '  gap: 4px !important;',
-        '  margin-top: 6px !important;',
-        '}',
-        '.card-search-item a {',
-        '  border-left: 3px solid transparent !important;',
-        '  border-radius: 6px !important;',
-        '}',
-        '.card-search-item a.h,',
-        '.card-search-item a:hover {',
-        '  background-color: var(--card-selected-bg, rgba(2, 132, 199, 0.08)) !important;',
-        '  border-left: 3px solid var(--card-selected-border, #0284c7) !important;',
         '}'
       ].join('\n');
       shadow.appendChild(style);
     }
 
-    var header = z.querySelector('.card-search-header');
+    var header = container.querySelector('.card-search-header');
     if (!header) {
       header = document.createElement('div');
-      header.className = 'B card-search-header';
-      z.insertBefore(header, z.firstChild);
+      header.className = 'card-search-header';
+      container.insertBefore(header, container.firstChild);
     }
 
-    var list = z.querySelector('.card-search-list');
+    var list = container.querySelector('.card-search-list');
     if (!list) {
       list = document.createElement('ol');
-      list.className = 'b card-search-list';
+      list.className = 'card-search-list';
       if (header.nextSibling) {
-        z.insertBefore(list, header.nextSibling);
+        container.insertBefore(list, header.nextSibling);
       } else {
-        z.appendChild(list);
+        container.appendChild(list);
       }
     }
 
-    return { z: z, header: header, list: list };
+    return { container: container, header: header, list: list };
   }
 
   var isRendering = false;
@@ -1586,20 +1787,18 @@
         } catch (err) {
           fullUrl = item.href;
         }
-        var activeClass = idx === 0 ? ' h' : '';
+        var activeClass = idx === 0 ? ' card-search-active' : '';
         return (
           '<li class="card-search-item" data-index="' + idx + '">' +
-            '<a href="' + fullUrl + '" class="i' + activeClass + '">' +
-              '<div class="C">' +
-                '<div class="D">' +
-                  '<menu class="n"><li style="color:' + breadcrumbColor + ';">' + item.cat + '</li></menu>' +
-                '</div>' +
-                '<h2 class="x" style="color:' + titleColor + ';">' + item.title + '</h2>' +
-                '<div class="u" style="color:' + descColor + ';">' +
-                  item.desc +
+            '<a href="' + escapeHtml(fullUrl) + '" class="card-search-link' + activeClass + '">' +
+              '<div class="card-search-body">' +
+                '<div class="card-search-cat" style="color:' + breadcrumbColor + ';">' + escapeHtml(item.cat) + '</div>' +
+                '<h2 class="card-search-title" style="color:' + titleColor + ';">' + escapeHtml(item.title) + '</h2>' +
+                '<div class="card-search-desc" style="color:' + descColor + ';">' +
+                  escapeHtml(item.desc) +
                   '<div class="card-search-tags">' +
                     item.tags.map(function (t) {
-                      return '<code class="card-tag-pill" style="background:' + tagBg + ';color:' + tagColor + ';border:' + tagBorder + ';padding:2px 6px;border-radius:4px;font-size:11px;line-height:1.4;">' + t + '</code>';
+                      return '<code class="card-tag-pill" style="background:' + tagBg + ';color:' + tagColor + ';border:' + tagBorder + ';">' + escapeHtml(t) + '</code>';
                     }).join(' ') +
                   '</div>' +
                 '</div>' +
@@ -1609,7 +1808,7 @@
         );
       }).join('');
     } else {
-      // STRICT CARD SEARCH (Only matching 66 curated cards)
+      // STRICT CARD SEARCH (Only matching 75 curated cards)
       var matches = searchCuratedCards(rawQ);
       if (matches.length === 0) {
         header.innerHTML = '<span>NO CURATED RESULTS</span><span>0 MATCHES</span>';
@@ -1633,23 +1832,21 @@
             fullUrl = card.href;
           }
 
-          var activeClass = idx === 0 ? ' h' : '';
+          var activeClass = idx === 0 ? ' card-search-active' : '';
           var highlightedTitle = highlightTerms(card.title, match.terms);
           var highlightedDesc = highlightTerms(card.desc, match.terms);
 
           return (
             '<li class="card-search-item" data-index="' + idx + '">' +
-              '<a href="' + fullUrl + '" class="i' + activeClass + '">' +
-                '<div class="C">' +
-                  '<div class="D">' +
-                    '<menu class="n"><li style="color:' + breadcrumbColor + ';">' + card.cat + '</li></menu>' +
-                  '</div>' +
-                  '<h2 class="x" style="color:' + titleColor + ';">' + highlightedTitle + '</h2>' +
-                  '<div class="u" style="color:' + descColor + ';">' +
+              '<a href="' + escapeHtml(fullUrl) + '" class="card-search-link' + activeClass + '">' +
+                '<div class="card-search-body">' +
+                  '<div class="card-search-cat" style="color:' + breadcrumbColor + ';">' + escapeHtml(card.cat) + '</div>' +
+                  '<h2 class="card-search-title" style="color:' + titleColor + ';">' + highlightedTitle + '</h2>' +
+                  '<div class="card-search-desc" style="color:' + descColor + ';">' +
                     highlightedDesc +
                     '<div class="card-search-tags">' +
                       card.tags.map(function (t) {
-                        return '<code class="card-tag-pill" style="background:' + tagBg + ';color:' + tagColor + ';border:' + tagBorder + ';padding:2px 6px;border-radius:4px;font-size:11px;line-height:1.4;">' + t + '</code>';
+                        return '<code class="card-tag-pill" style="background:' + tagBg + ';color:' + tagColor + ';border:' + tagBorder + ';">' + escapeHtml(t) + '</code>';
                       }).join(' ') +
                     '</div>' +
                   '</div>' +
@@ -1663,14 +1860,13 @@
 
     // Attach click and mouse hover handlers to rendered items
     var links = list.querySelectorAll('.card-search-item a');
-    links.forEach(function (a, idx) {
+    links.forEach(function (a) {
       a.addEventListener('mouseenter', function () {
-        links.forEach(function (el) { el.classList.remove('h'); });
-        a.classList.add('h');
+        links.forEach(function (el) { el.classList.remove('card-search-active'); });
+        a.classList.add('card-search-active');
       });
-      a.addEventListener('click', function (e) {
-        var backdrop = shadow.querySelector('.p');
-        if (backdrop) backdrop.click();
+      a.addEventListener('click', function () {
+        closeSearchModal(shadow);
       });
     });
   } finally {
@@ -1684,19 +1880,19 @@
     function attachListeners() {
       if (shadow._hasCardSearchSetup) return true;
       var input = shadow.querySelector('input');
-      var modalEl = shadow.querySelector('.l');
-      var z = shadow.querySelector('.z');
+      var modalEl = findSearchModal(shadow);
+      var container = findResultsContainer(shadow);
 
-      if (!input || !z) return false;
+      if (!input || !container) return false;
       shadow._hasCardSearchSetup = true;
 
       // Ensure our custom style and elements exist
       getOrInjectSearchElements(shadow);
 
+      var lastQuery = null;
       if (!input._hasCardSearchListener) {
         input._hasCardSearchListener = true;
 
-        var lastQuery = null;
         var handleQuery = function () {
           var val = input.value;
           if (val === lastQuery) return;
@@ -1713,9 +1909,17 @@
           }
         });
 
-        // Keyboard navigation across card search results
+        // Keyboard navigation across card search results (capture phase beats native hidden listbox)
         var handleKeyDown = function (e) {
           if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter' && e.key !== 'Escape') {
+            return;
+          }
+          if (!isSearchModalOpen()) return;
+
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            e.stopPropagation();
+            closeSearchModal(shadow);
             return;
           }
 
@@ -1724,7 +1928,7 @@
           var links = Array.from(els.list.querySelectorAll('.card-search-item a'));
           if (links.length === 0) return;
 
-          var activeIdx = links.findIndex(function (a) { return a.classList.contains('h'); });
+          var activeIdx = links.findIndex(function (a) { return a.classList.contains('card-search-active'); });
           if (activeIdx === -1) activeIdx = 0;
 
           if (e.key === 'ArrowDown') {
@@ -1733,10 +1937,10 @@
             var nextIdx = Math.min(activeIdx + 1, links.length - 1);
             links.forEach(function (a, i) {
               if (i === nextIdx) {
-                a.classList.add('h');
+                a.classList.add('card-search-active');
                 a.scrollIntoView({ block: 'nearest' });
               } else {
-                a.classList.remove('h');
+                a.classList.remove('card-search-active');
               }
             });
           } else if (e.key === 'ArrowUp') {
@@ -1745,10 +1949,10 @@
             var prevIdx = Math.max(activeIdx - 1, 0);
             links.forEach(function (a, i) {
               if (i === prevIdx) {
-                a.classList.add('h');
+                a.classList.add('card-search-active');
                 a.scrollIntoView({ block: 'nearest' });
               } else {
-                a.classList.remove('h');
+                a.classList.remove('card-search-active');
               }
             });
           } else if (e.key === 'Enter') {
@@ -1756,57 +1960,47 @@
             e.stopPropagation();
             if (activeIdx >= 0 && links[activeIdx]) {
               var targetLink = links[activeIdx];
-              var backdrop = shadow.querySelector('.p');
-              if (backdrop) backdrop.click();
+              closeSearchModal(shadow);
               targetLink.click();
               if (window.location.href !== targetLink.href) {
                 window.location.href = targetLink.href;
               }
             }
-          } else if (e.key === 'Escape') {
-            e.preventDefault();
-            var backdrop = shadow.querySelector('.p');
-            if (backdrop) backdrop.click();
           }
         };
 
-        input.addEventListener('keydown', handleKeyDown);
-
         if (modalEl) {
-          modalEl.addEventListener('keydown', function (e) {
-            if (e.target !== input) {
-              handleKeyDown(e);
-            }
-          });
+          modalEl.addEventListener('keydown', handleKeyDown, true);
+        } else {
+          input.addEventListener('keydown', handleKeyDown, true);
         }
       }
 
       if (modalEl && !modalEl._hasCardSearchObserver) {
         modalEl._hasCardSearchObserver = true;
         var modalObserver = new MutationObserver(function () {
-          if (!modalEl.classList.contains('d')) {
-            // Modal opened
+          if (isSearchModalOpen()) {
             var curInput = shadow.querySelector('input');
             lastQuery = curInput ? curInput.value : '';
             renderView(shadow, lastQuery);
           }
         });
-        modalObserver.observe(modalEl, { attributes: true, attributeFilter: ['class'] });
+        modalObserver.observe(modalEl, { attributes: true, attributeFilter: ['open', 'inert', 'aria-hidden', 'class'] });
       }
 
-      // Keep custom view rendered even if Preact mutates .z
-      if (z && !z._hasCardSearchObserver) {
-        z._hasCardSearchObserver = true;
-        var zObserver = new MutationObserver(function () {
+      // Keep custom view rendered even if Preact mutates the results container
+      if (container && !container._hasCardSearchObserver) {
+        container._hasCardSearchObserver = true;
+        var containerObserver = new MutationObserver(function () {
           if (isRendering) return;
-          var hasOurList = z.querySelector('.card-search-list');
+          var hasOurList = container.querySelector('.card-search-list');
           if (!hasOurList) {
             var curInput = shadow.querySelector('input');
             lastQuery = curInput ? curInput.value : '';
             renderView(shadow, lastQuery);
           }
         });
-        zObserver.observe(z, { childList: true });
+        containerObserver.observe(container, { childList: true });
       }
 
       // Initial render

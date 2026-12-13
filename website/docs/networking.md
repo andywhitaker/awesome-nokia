@@ -10,7 +10,7 @@ hide:
 <div class="subpage-header">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>12 Curated Tools</span>
+    <span>15 Curated Tools</span>
   </div>
 </div>
 
@@ -52,6 +52,12 @@ hide:
 
     <span class="card-tag-group">`#kubernetes` `#gnmi` `#operator`</span> <span class="card-btn-group">[Visit ↗](https://operator.gnmic.dev/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/gnmic/operator){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
 
+-   ### [gNOIc](https://gnoic.kmrd.dev/){: target="_blank" rel="noopener noreferrer" } {: #gen-gnoic }
+
+    Open-source gNOI CLI client for executing operational RPCs (system, certificates, file, OS, diagnostics) across Nokia and multi-vendor network devices.
+
+    <span class="card-tag-group">`#gnoi` `#cli` `#grpc`</span> <span class="card-btn-group">[Visit ↗](https://gnoic.kmrd.dev/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/karimra/gnoic){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
+
 -   ### [RAVEN](https://ritmukhe.github.io/raven-docs/){: target="_blank" rel="noopener noreferrer" } {: #gen-raven }
 
     Single-binary BGP routing security observability tool by Nokia that connects to routers via BMP, validates routes against RPKI ROV and ASPA in real time, and exports metrics.
@@ -82,6 +88,12 @@ hide:
 
     <span class="card-tag-group">`#kubernetes` `#automation` `#cloud-native`</span> <span class="card-btn-group">[Visit ↗](https://learn.kubenet.dev/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/kubenet-dev/kubenet){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
 
+-   ### [SDC (Schema Driven Configuration)](https://docs.sdcio.dev/){: target="_blank" rel="noopener noreferrer" } {: #gen-sdcio }
+
+    Open-source, YANG schema-driven network configuration management platform (sdcio) with transactional intent validation, conflict resolution, and deviation detection.
+
+    <span class="card-tag-group">`#yang` `#config` `#automation`</span> <span class="card-btn-group">[Visit ↗](https://docs.sdcio.dev/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/sdcio){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
+
 -   ### [Scrapli](https://carlmontanari.github.io/scrapli/){: target="_blank" rel="noopener noreferrer" } {: #gen-scrapli }
 
     Fast, async-capable Python/Go network connection and automation library supporting SR Linux and SROS.
@@ -93,6 +105,12 @@ hide:
     Multi-vendor Python SSH automation library with first-class support for Nokia SR Linux and SROS devices.
 
     <span class="card-tag-group">`#python` `#automation` `#ssh`</span> <span class="card-btn-group">[Visit ↗](https://ktbyers.github.io/netmiko/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/ktbyers/netmiko){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [Nornir](https://nornir.readthedocs.io/){: target="_blank" rel="noopener noreferrer" } {: #gen-nornir }
+
+    Pluggable multi-threaded Python network automation framework with inventory management and Scrapli, Netmiko, and NAPALM integrations for Nokia SR Linux and SROS.
+
+    <span class="card-tag-group">`#python` `#automation` `#inventory`</span> <span class="card-btn-group">[Visit ↗](https://nornir.readthedocs.io/){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" } [Repo ↗](https://github.com/nornir-automation/nornir){: .card-btn target="_blank" rel="noopener noreferrer" }</span>
 
 </div>
 

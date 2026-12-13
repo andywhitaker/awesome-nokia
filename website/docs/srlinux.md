@@ -10,7 +10,7 @@ hide:
 <div class="subpage-header">
   <div class="hero-curated-badge">
     <span class="pulse-dot"></span>
-    <span>16 Curated Tools</span>
+    <span>17 Curated Tools</span>
   </div>
 </div>
 
@@ -111,6 +111,12 @@ hide:
     Fabric observability tool for Nokia SR Linux fabrics, providing a real-time web UI, terminal CLI reports, and an MCP server for AI coding assistants over gNMI.
 
     <span class="card-tag-group">`#observability` `#gnmi` `#srlinux`</span> <span class="card-btn-group">[Repo ↗](https://github.com/srl-labs/fcli){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
+
+-   ### [SR Linux Telemetry Lab](https://github.com/srl-labs/srl-telemetry-lab){: target="_blank" rel="noopener noreferrer" } {: #srl-telemetry-lab }
+
+    Interactive streaming telemetry lab with a Nokia SR Linux Clos fabric, gNMIc, Prometheus, Grafana, Alloy, and Loki running in Containerlab.
+
+    <span class="card-tag-group">`#telemetry` `#gnmi` `#lab`</span> <span class="card-btn-group">[Repo ↗](https://github.com/srl-labs/srl-telemetry-lab){: .card-btn .card-btn-primary target="_blank" rel="noopener noreferrer" }</span>
 
 -   ### [SR Linux Discord Community](https://discord.gg/tZvgjQ6PZf){: target="_blank" rel="noopener noreferrer" } {: #srl-discord }
 
